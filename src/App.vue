@@ -16,15 +16,6 @@ const newPersonBeeingAdded = ref({
   slagord: ''
 })
 
-function validateNavn() {
-  const regex = /^[a-zA-Z]+$/; // Kun bokstaver
-  return regex.test(newPersonBeeingAdded.value.navn);
-}
-
-function validateAge(){
-  const regex = /^[0-9]+$/;
-  return regex.test(newPersonBeeingAdded.value.alder)
-}
 
 async function fetchFolk() {
   
@@ -59,13 +50,10 @@ onMounted(fetchFolk);
 
 <template>
   <h1>Hei, Vue! {{ theTaill }}</h1>
-  <button @click="taillet">Klikk her</button><br>
   <input v-model="newPersonBeeingAdded.navn" placeholder="Navn"><br>
-  <p v-if="newPersonBeeingAdded.navn && !validateNavn()">Kun bokstaver!</p>
   <input v-model="newPersonBeeingAdded.kallenavn" placeholder="Kallenavn"><br>
   <input v-model="newPersonBeeingAdded.stedsnavn" placeholder="Stedsnavn"><br>
   <input v-model.number="newPersonBeeingAdded.alder" placeholder="Alder"><br>
-  <p v-if="newPersonBeeingAdded.alder && !validateAge()">Kun tall</p>
   <input v-model="newPersonBeeingAdded.humør" placeholder="Humør"><br>
   <input v-model="newPersonBeeingAdded.slagord" placeholder="Slagord"><br>
   <button @click="addPeople">Klikk her for å adde</button>
