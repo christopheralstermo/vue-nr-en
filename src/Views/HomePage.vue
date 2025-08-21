@@ -2,8 +2,9 @@
 import { ref, onMounted } from 'vue';
 
 let theTaill = ref(0);
-function taillet() {
-  theTaill.value += 10;
+let ekstraTaillet = 0;
+function taillet(number) {
+  theTaill.value += number;
 }
 
 const folk = ref([]);
@@ -18,7 +19,6 @@ const newPersonBeeingAdded = ref({
 
 
 async function fetchFolk() {
-
   const response = await fetch('http://localhost:5187/api/rarefolk');
   folk.value = await response.json();
 }
@@ -49,21 +49,21 @@ onMounted(fetchFolk);
 </script>
 
 <template>
-  <h2><button @click="$router.push('/new-page')">NySide</button></h2>
+  <h2><button @click="$router.push('/profiles')">NySide</button></h2>
   
-  <h1>Hei, Vue! {{ theTaill }}</h1>
+  <h1>The BIG App {{ theTaill }}</h1>
+  <br>
+  <input style="width: 150px;" v-model.number="ekstraTaillet" placeholder="Velg tall som skal plusses">
+  <br>
+  <button @click="taillet(ekstraTaillet)">Klikk her for å plusse</button>
+  <br><br>
   <input v-model="newPersonBeeingAdded.navn" placeholder="Navn"><br>
   <input v-model="newPersonBeeingAdded.kallenavn" placeholder="Kallenavn"><br>
   <input v-model="newPersonBeeingAdded.stedsnavn" placeholder="Stedsnavn"><br>
   <input v-model.number="newPersonBeeingAdded.alder" placeholder="Alder"><br>
   <input v-model="newPersonBeeingAdded.humør" placeholder="Humør"><br>
   <input v-model="newPersonBeeingAdded.slagord" placeholder="Slagord"><br>
-  <button @click="taillet">Klikk her for å plusse</button>
-  <br>
-  <br>
-  <input style="width: 230px;" placeholder="Velg indexnr på navn som skal slettes">
-  <br>
-  <button @click="deletePeople">Slett folk</button>
+  <button @click="addPeople">Klikk her for å adde nye folk</button>
   <h2>Rare Folk</h2>
   <table>
     <tr>
